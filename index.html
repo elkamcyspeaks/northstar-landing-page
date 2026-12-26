@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A calmer way for small teams to plan work, stay aligned, and make steady progress.">
+  <title>Northstar — Make room for meaningful work</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231f;
+      --muted: #65716b;
+      --paper: #fafbf8;
+      --green: #245b48;
+      --line: #e2e7df;
+      --night: #171047;
+      --violet: #3022a4;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+
+    .hero-shell {
+      position: relative;
+      overflow: hidden;
+      min-height: 870px;
+      padding: 16px 20px 0;
+      background:
+        radial-gradient(ellipse at 50% 96%, rgb(75 75 255 / 70%) 0, rgb(45 37 176 / 25%) 28%, transparent 56%),
+        radial-gradient(ellipse at 8% 5%, #25177e 0, transparent 45%),
+        linear-gradient(135deg, var(--night), #21158b 72%, #171047);
+      color: #fff;
+    }
+    .hero-grid {
+      position: absolute;
+      z-index: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 58%;
+      background-image:
+        linear-gradient(to right, rgb(198 193 255 / 13%) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(198 193 255 / 13%) 1px, transparent 1px);
+      background-size: 58px 58px;
+      -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 82%) 28%, transparent 100%);
+      mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 82%) 28%, transparent 100%);
+      pointer-events: none;
+    }
+    .wrap { width: min(1120px, 100%); margin: 0 auto; }
+    header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      width: min(1160px, 100%);
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      margin: 0 auto;
+      padding: 9px 10px 9px 18px;
+      border: 1px solid rgb(255 255 255 / 8%);
+      border-radius: 999px;
+      background: rgb(17 15 32 / 92%);
+      box-shadow: 0 12px 35px rgb(6 5 26 / 20%);
+    }
+    .brand {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -.04em;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border-radius: 10px;
+      background: #7865f4;
+      color: #fff;
+      font-size: 17px;
+    }
+    nav { display: flex; align-items: center; gap: clamp(14px, 2.1vw, 30px); }
+    nav a { color: #c9c5dc; font-size: .88rem; text-decoration: none; white-space: nowrap; }
+    nav a:hover { color: #fff; }
+    nav .button { min-height: 42px; padding: 0 20px; background: #f5f3fb; color: #171522; }
+
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 23px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: #fff;
+      color: #171522;
+      font: inherit;
+      font-size: .92rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #eeebff; }
+    .button-outline { border-color: rgb(255 255 255 / 35%); background: rgb(255 255 255 / 7%); color: #fff; }
+    .button-outline:hover { background: rgb(255 255 255 / 14%); }
+    a:focus-visible { outline: 3px solid #f8d85a; outline-offset: 4px; }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+      margin: 89px auto 0;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: #d0caff;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: #a8f0c2; content: ""; }
+    h1 {
+      max-width: 850px;
+      margin: 0 auto;
+      font-size: clamp(3rem, 7.2vw, 5.7rem);
+      font-weight: 600;
+      line-height: .99;
+      letter-spacing: -.072em;
+    }
+    .intro {
+      max-width: 660px;
+      margin: 25px auto 0;
+      color: #d1cdea;
+      font-size: clamp(1rem, 1.7vw, 1.2rem);
+      line-height: 1.65;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+    .hero-proof { margin: 25px 0 0; color: #d5d1e8; font-size: .84rem; }
+    .hero-proof strong { color: #ffe167; font-size: 1rem; letter-spacing: .12em; }
+
+    .showcase {
+      position: relative;
+      z-index: 1;
+      width: min(1140px, 100%);
+      height: 340px;
+      margin: 54px auto 0;
+    }
+    .browser {
+      position: absolute;
+      overflow: hidden;
+      border: 1px solid rgb(255 255 255 / 78%);
+      border-radius: 17px 17px 0 0;
+      background: #fff;
+      box-shadow: 0 20px 60px rgb(7 7 34 / 25%);
+      color: #17231f;
+    }
+    .browser-back {
+      top: 88px;
+      width: 56%;
+      height: 265px;
+      padding: 38px 28px 20px;
+      opacity: .94;
+    }
+    .browser-left { left: 0; transform: rotate(-2.2deg); }
+    .browser-right { right: 0; transform: rotate(2.2deg); }
+    .browser-front {
+      top: 0;
+      left: 50%;
+      z-index: 2;
+      width: 61%;
+      height: 340px;
+      padding: 39px 25px 24px;
+      transform: translateX(-50%);
+    }
+    .browser-bar {
+      position: absolute;
+      inset: 0 0 auto;
+      display: flex;
+      height: 29px;
+      align-items: center;
+      gap: 6px;
+      padding-left: 13px;
+      background: #191827;
+    }
+    .browser-bar i { width: 8px; height: 8px; border-radius: 50%; background: #ff6374; }
+    .browser-bar i:nth-child(2) { background: #ffbf45; }
+    .browser-bar i:nth-child(3) { background: #47d88c; }
+    .mock-nav { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #edf0ed; padding-bottom: 12px; color: #768078; font-size: .66rem; }
+    .mock-brand { color: #22342a; font-weight: 750; font-size: .78rem; }
+    .mock-pill { padding: 5px 11px; border-radius: 20px; background: #1e2621; color: #fff; font-size: .61rem; }
+    .mock-heading { margin: 35px 0 7px; color: #15231b; text-align: center; font-size: clamp(1.35rem, 3vw, 2.15rem); font-weight: 650; line-height: 1.05; letter-spacing: -.06em; }
+    .mock-sub { margin: 0; color: #758077; text-align: center; font-size: .75rem; }
+    .mock-progress { width: min(320px, 82%); margin: 20px auto 0; }
+    .mock-progress-label { display: flex; justify-content: space-between; color: #65716b; font-size: .62rem; }
+    .progress-track { height: 7px; margin-top: 7px; overflow: hidden; border-radius: 9px; background: #e7ebe5; }
+    .progress-fill { width: 68%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7b69ef, #b6a6ff); }
+    .mock-row { display: flex; align-items: center; gap: 9px; margin: 15px auto 0; color: #56635a; font-size: .66rem; }
+    .mock-check { display: grid; width: 17px; height: 17px; flex: 0 0 auto; place-items: center; border-radius: 5px; background: #e5f3e9; color: #267549; font-size: .65rem; }
+    .mock-row:nth-of-type(2) .mock-check { background: #edeaff; color: #6856ca; }
+    .mock-mini-title { margin: 4px 0 12px; font-size: 1.15rem; font-weight: 650; letter-spacing: -.04em; }
+    .mini-line { height: 8px; margin: 12px 0; border-radius: 8px; background: #edf0ed; }
+    .mini-line.short { width: 56%; }
+    .mini-chip { display: inline-block; margin-top: 5px; padding: 6px 9px; border-radius: 20px; background: #f0edff; color: #6658b2; font-size: .59rem; font-weight: 650; }
+
+    main { padding: 82px 20px 0; }
+    .details { padding-top: 20px; }
+    .section-eyebrow { margin: 0 0 14px; color: var(--green); font-size: .76rem; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+    h2 { max-width: 650px; margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; letter-spacing: -.055em; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+    .step { padding: 23px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .step-number { color: var(--green); font-size: .76rem; font-weight: 750; letter-spacing: .1em; }
+    .step h3 { margin: 17px 0 7px; font-size: 1.04rem; letter-spacing: -.02em; }
+    .step p, .about p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: end; margin-top: 92px; padding: 38px 0 58px; border-top: 1px solid var(--line); }
+    .about p { max-width: 480px; font-size: 1rem; }
+    .text-link { display: inline-block; margin-top: 18px; color: var(--green); font-size: .92rem; font-weight: 700; text-underline-offset: 4px; }
+    footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 20px 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+    footer p { margin: 0; }
+    footer a { color: var(--muted); text-underline-offset: 3px; }
+    .footer-policies { display: inline-flex; gap: 18px; }
+
+    @media (max-width: 760px) {
+      .hero-shell { min-height: 760px; padding-right: 14px; padding-left: 14px; }
+      header { min-height: 58px; padding-left: 13px; }
+      nav { gap: 12px; }
+      nav a:not(.button) { display: none; }
+      nav .button { min-height: 38px; padding: 0 15px; font-size: .82rem; }
+      .hero-copy { margin-top: 72px; }
+      h1 { max-width: 620px; font-size: clamp(3rem, 10vw, 4.5rem); }
+      .intro { max-width: 550px; }
+      .showcase { height: 275px; margin-top: 48px; }
+      .browser-back { top: 73px; height: 220px; padding: 34px 17px 14px; }
+      .browser-front { width: 68%; height: 280px; padding: 36px 17px 20px; }
+      .mock-heading { margin-top: 25px; }
+      .mock-row { margin-top: 11px; }
+      main { padding-top: 66px; }
+      .steps { grid-template-columns: 1fr; gap: 12px; }
+      .step { padding: 20px; }
+      .step h3 { margin-top: 10px; }
+      .about { grid-template-columns: 1fr; gap: 22px; margin-top: 65px; }
+    }
+    @media (max-width: 440px) {
+      .hero-shell { min-height: 700px; }
+      .brand { font-size: 1rem; }
+      .hero-copy { margin-top: 62px; }
+      h1 { font-size: clamp(2.8rem, 12vw, 3.55rem); }
+      .intro { font-size: 1rem; }
+      .hero-proof { font-size: .74rem; }
+      .showcase { height: 230px; margin-top: 42px; }
+      .browser-back { top: 68px; width: 60%; height: 180px; padding: 30px 12px 12px; }
+      .browser-front { width: 78%; height: 235px; padding: 34px 13px 15px; }
+      .browser-bar { height: 25px; }
+      .mock-nav { padding-bottom: 8px; font-size: .52rem; }
+      .mock-brand { font-size: .65rem; }
+      .mock-pill { padding: 4px 7px; font-size: .5rem; }
+      .mock-heading { margin-top: 23px; font-size: 1.4rem; }
+      .mock-sub { font-size: .62rem; }
+      .mock-progress { margin-top: 14px; }
+      .mock-row { margin-top: 9px; font-size: .56rem; }
+      main { padding-top: 54px; }
+      .about { gap: 17px; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero-shell" id="top" aria-labelledby="hero-title">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <header>
+      <a class="brand" href="#top" aria-label="Northstar home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        Northstar
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#about">About</a>
+        <a class="button" href="mailto:ekamcy@gmail.com?subject=Northstar%20early%20access">Get early access</a>
+      </nav>
+    </header>
+
+    <div class="hero-copy">
+      <p class="eyebrow">A clearer way to work</p>
+      <h1 id="hero-title">Your team’s next big idea, already in motion.</h1>
+      <p class="intro">A shared planning space for small teams. Set weekly priorities, break projects into clear next steps, and see progress together without piling on meetings or busywork.</p>
+      <div class="hero-actions">
+        <a class="button" href="mailto:ekamcy@gmail.com?subject=Northstar%20early%20access">Get early access <span aria-hidden="true">&nbsp;→</span></a>
+        <a class="button button-outline" href="#how-it-works">See how it works</a>
+      </div>
+      <p class="hero-proof">For small teams who want a clearer week: shared priorities, clear next steps, visible progress.</p>
+    </div>
+
+    <div class="showcase" aria-label="Illustration of the Northstar team planning dashboard">
+      <div class="browser browser-back browser-left" aria-hidden="true">
+        <div class="browser-bar"><i></i><i></i><i></i></div>
+        <div class="mock-nav"><span class="mock-brand">northstar</span><span>My work &nbsp; Team &nbsp; Updates</span><span class="mock-pill">This week</span></div>
+        <p class="mock-mini-title">Make the launch clear</p>
+        <div class="mini-line"></div><div class="mini-line short"></div><span class="mini-chip">Campaign</span>
+      </div>
+      <div class="browser browser-back browser-right" aria-hidden="true">
+        <div class="browser-bar"><i></i><i></i><i></i></div>
+        <div class="mock-nav"><span class="mock-brand">northstar</span><span>Overview &nbsp; Notes</span><span class="mock-pill">3 people</span></div>
+        <p class="mock-mini-title">Team check-in</p>
+        <div class="mini-line"></div><div class="mini-line short"></div><span class="mini-chip">On track</span>
+      </div>
+      <div class="browser browser-front" aria-hidden="true">
+        <div class="browser-bar"><i></i><i></i><i></i></div>
+        <div class="mock-nav"><span class="mock-brand">✳ Northstar</span><span>Today &nbsp; Projects &nbsp; Team</span><span class="mock-pill">Concept preview</span></div>
+        <h2 class="mock-heading">Good work,<br>moving forward.</h2>
+        <p class="mock-sub">Your team’s focus for this week</p>
+        <div class="mock-progress">
+          <div class="mock-progress-label"><span>Weekly priorities</span><span>Team plan</span></div>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <div class="mock-row"><span class="mock-check">✓</span><span>Agree on the project goal</span></div>
+          <div class="mock-row"><span class="mock-check">↗</span><span>Share the first draft</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="details" id="how-it-works" aria-labelledby="how-title">
+      <p class="section-eyebrow">How it works</p>
+      <h2 id="how-title">A shared plan, from first idea to done.</h2>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">01</span>
+          <h3>Choose the priority</h3>
+          <p>Bring the team around the work that matters most this week.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">02</span>
+          <h3>Make the next step clear</h3>
+          <p>Turn a big goal into manageable tasks with owners and due dates.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">03</span>
+          <h3>See progress together</h3>
+          <p>Keep updates in one place so everyone knows what is moving.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div>
+        <p class="section-eyebrow">About Northstar</p>
+        <h2 id="about-title">Built for teams that want more focus in the workday.</h2>
+      </div>
+      <div>
+        <p>When plans are scattered across messages and meetings, it gets harder to see what needs attention. Northstar gives a small team one simple place to agree on priorities and keep moving.</p>
+        <a class="text-link" href="mailto:ekamcy@gmail.com?subject=Northstar%20question">Ask us a question <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>© 2026 Northstar. Built for teams moving forward.</p>
+    <a href="mailto:ekamcy@gmail.com">Contact</a>
+    <span class="footer-policies"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span>
+  </footer>
+</body>
+</html>
